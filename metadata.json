@@ -1,0 +1,8 @@
+{
+  "name": "Nurli Hayot - Qariyalar Uchun Ko'makchi",
+  "description": "Qariyalar uchun dori ichish, namoz vaqtlari va kundalik ehtiyojlarni eslatuvchi, yaqinlar bilan aloqani ta'minlovchi aqlli mobil ilova.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
