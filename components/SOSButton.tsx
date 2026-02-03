@@ -1,44 +1,35 @@
 
 import React, { useState } from 'react';
-import { PhoneCall } from 'lucide-react';
+import { PhoneCall, ShieldAlert } from 'lucide-react';
 
 interface SOSButtonProps {
   onTrigger: () => void;
 }
 
 const SOSButton: React.FC<SOSButtonProps> = ({ onTrigger }) => {
-  const [isPressing, setIsPressing] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
   const handleSOS = () => {
     onTrigger();
     setShowConfirm(true);
-    setTimeout(() => setShowConfirm(false), 3000);
+    setTimeout(() => setShowConfirm(false), 5000);
   };
 
   return (
-    <div className="relative">
+    <div className="relative flex flex-col items-end">
       {showConfirm && (
-        <div className="absolute bottom-full right-0 mb-4 w-64 bg-rose-600 text-white p-4 rounded-2xl shadow-xl animate-bounce text-center font-bold">
-          Xabar yuborildi! Yordam kelmoqda.
+        <div className="mb-4 bg-rose-600 text-white px-6 py-4 rounded-[2rem] shadow-2xl animate-bounce text-center font-bold flex items-center gap-3">
+          <ShieldAlert /> Yaqinlarga xabar ketdi!
         </div>
       )}
       
       <button 
-        onMouseDown={() => setIsPressing(true)}
-        onMouseUp={() => setIsPressing(false)}
-        onTouchStart={() => setIsPressing(true)}
-        onTouchEnd={() => setIsPressing(false)}
         onClick={handleSOS}
-        className={`w-20 h-20 rounded-full flex items-center justify-center shadow-2xl transition-all active:scale-90 ${
-          isPressing ? 'bg-rose-700 scale-110' : 'bg-rose-500'
-        }`}
+        className="w-24 h-24 rounded-full bg-rose-500 shadow-2xl shadow-rose-200 flex flex-col items-center justify-center text-white active:scale-90 active:bg-rose-700 transition-all border-4 border-white"
       >
         <div className="absolute inset-0 rounded-full animate-ping bg-rose-500 opacity-20"></div>
-        <div className="flex flex-col items-center text-white">
-          <PhoneCall size={32} />
-          <span className="text-[10px] font-black tracking-tighter uppercase mt-1">SOS</span>
-        </div>
+        <PhoneCall size={36} strokeWidth={3} />
+        <span className="text-xs font-black uppercase mt-1 tracking-tighter">YORDAM</span>
       </button>
     </div>
   );

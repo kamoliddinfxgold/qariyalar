@@ -11,77 +11,73 @@ interface AddReminderModalProps {
 const AddReminderModal: React.FC<AddReminderModalProps> = ({ onClose, onAdd }) => {
   const [title, setTitle] = useState('');
   const [time, setTime] = useState('08:00');
-  const [type, setType] = useState<ReminderType>('custom');
+  const [type, setType] = useState<ReminderType>('medication');
 
-  const types: { val: ReminderType, label: string, icon: React.ReactNode }[] = [
-    { val: 'medication', label: 'Dori', icon: <HeartPulse size={20}/> },
-    { val: 'prayer', label: 'Namoz', icon: <Sun size={20}/> },
-    { val: 'water', label: 'Suv', icon: <Droplets size={20}/> },
-    { val: 'food', label: 'Ovqat', icon: <Utensils size={20}/> },
-    { val: 'sleep', label: 'Uyqu', icon: <Moon size={20}/> },
-    { val: 'custom', label: 'Boshqa', icon: <Bell size={20}/> },
+  const categories: { val: ReminderType, label: string, icon: any }[] = [
+    { val: 'medication', label: 'Dori', icon: <HeartPulse /> },
+    { val: 'prayer', label: 'Namoz', icon: <Sun /> },
+    { val: 'water', label: 'Suv', icon: <Droplets /> },
+    { val: 'food', label: 'Ovqat', icon: <Utensils /> },
+    { val: 'sleep', label: 'Uyqu', icon: <Moon /> },
+    { val: 'custom', label: 'Boshqa', icon: <Bell /> },
   ];
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-300">
-      <div className="bg-white w-full max-w-sm rounded-[2.5rem] p-8 shadow-2xl animate-in slide-in-from-bottom-10">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-slate-800">Yangi eslatma</h2>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600"><X /></button>
+    <div className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-md flex items-end sm:items-center justify-center p-4 animate-in fade-in duration-300">
+      <div className="bg-white w-full max-w-md rounded-[3rem] p-10 shadow-2xl animate-in slide-in-from-bottom-10">
+        <div className="flex justify-between items-center mb-8">
+          <h2 className="text-3xl font-black text-slate-800">Yangi Reja</h2>
+          <button onClick={onClose} className="bg-slate-50 p-3 rounded-full text-slate-400 hover:text-slate-600"><X size={32} /></button>
         </div>
 
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1">Turi</label>
-            <div className="grid grid-cols-3 gap-2">
-              {types.map(t => (
+        <div className="space-y-8">
+          <div>
+            <p className="text-sm font-black text-slate-400 uppercase tracking-widest mb-4">Vazifa turi</p>
+            <div className="grid grid-cols-3 gap-3">
+              {categories.map(c => (
                 <button
-                  key={t.val}
-                  onClick={() => setType(t.val)}
-                  className={`flex flex-col items-center gap-1 p-3 rounded-2xl border transition-all ${
-                    type === t.val ? 'bg-emerald-500 border-emerald-500 text-white shadow-lg' : 'bg-slate-50 border-slate-100 text-slate-400'
+                  key={c.val}
+                  onClick={() => setType(c.val)}
+                  className={`flex flex-col items-center gap-2 p-4 rounded-3xl border-2 transition-all ${
+                    type === c.val ? 'bg-emerald-600 border-emerald-600 text-white shadow-xl scale-105' : 'bg-slate-50 border-transparent text-slate-400'
                   }`}
                 >
-                  {t.icon}
-                  <span className="text-[10px] font-bold">{t.label}</span>
+                  {c.icon}
+                  <span className="text-xs font-bold">{c.label}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1">Nomi</label>
-            <div className="relative">
+          <div className="space-y-4">
+            <div className="bg-slate-50 rounded-[2rem] p-6 focus-within:ring-4 ring-emerald-100 transition-all">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Vazifa Nomi</p>
               <input 
                 type="text" 
                 value={title}
                 onChange={e => setTitle(e.target.value)}
-                placeholder="Masalan: Shifokorga tel..."
-                className="w-full bg-slate-50 border-none rounded-2xl p-4 text-lg font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none"
+                placeholder="Dori ichish..."
+                className="w-full bg-transparent border-none text-2xl font-extrabold text-slate-800 placeholder:text-slate-300 outline-none"
               />
-              <Type className="absolute right-4 top-4 text-slate-300" />
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest pl-1">Vaqti</label>
-            <div className="relative">
+            <div className="bg-slate-50 rounded-[2rem] p-6 focus-within:ring-4 ring-emerald-100 transition-all">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Belgilangan Vaqt</p>
               <input 
                 type="time" 
                 value={time}
                 onChange={e => setTime(e.target.value)}
-                className="w-full bg-slate-50 border-none rounded-2xl p-4 text-3xl font-mono font-bold text-emerald-600 focus:ring-2 focus:ring-emerald-500 outline-none"
+                className="w-full bg-transparent border-none text-5xl font-black text-emerald-600 outline-none tabular-nums"
               />
-              <Clock className="absolute right-4 top-6 text-slate-300" />
             </div>
           </div>
 
           <button 
             disabled={!title}
             onClick={() => onAdd({ title, time, type })}
-            className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white py-5 rounded-[2rem] text-xl font-bold shadow-xl shadow-emerald-200 transition-all active:scale-95 mt-4"
+            className="w-full bg-emerald-600 disabled:opacity-30 text-white py-6 rounded-[2.5rem] text-2xl font-black shadow-2xl shadow-emerald-100 active:scale-95 transition-all"
           >
-            Qo'shish
+            SAQLASH
           </button>
         </div>
       </div>
